@@ -1,0 +1,43 @@
+{
+  "scene_name": "MainScene",
+  "entities": [
+    {
+      "id": "ent_1",
+      "name": "Crate",
+      "tag": "Untagged",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform3D",
+          "enabled": true,
+          "px": 0.0,
+          "py": 3.4277499999999996,
+          "pz": 0.0,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0,
+          "sx": 1.0,
+          "sy": 1.0,
+          "sz": 1.0
+        },
+        {
+          "type": "RigidBody",
+          "enabled": true,
+          "vx": 0.0,
+          "vy": -3.27,
+          "vz": 0.0,
+          "mass": 1.0,
+          "use_gravity": true,
+          "is_static": false
+        },
+        {
+          "type": "Renderable",
+          "enabled": true,
+          "mesh_or_sprite": "box",
+          "color": "#4CAF50",
+          "layer": 0
+        }
+      ]
+    }
+  ]
+}

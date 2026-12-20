@@ -1,0 +1,48 @@
+{
+  "scene_name": "TestLevel",
+  "entities": [
+    {
+      "id": "ent_1",
+      "name": "Player",
+      "tag": "Player",
+      "active": true,
+      "components": [
+        {
+          "type": "Transform3D",
+          "enabled": true,
+          "px": 0.0,
+          "py": 5.0,
+          "pz": 0.0,
+          "rx": 0.0,
+          "ry": 0.0,
+          "rz": 0.0,
+          "sx": 1.0,
+          "sy": 1.0,
+          "sz": 1.0
+        },
+        {
+          "type": "RigidBody",
+          "enabled": true,
+          "vx": 0.0,
+          "vy": 0.0,
+          "vz": 0.0,
+          "mass": 1.0,
+          "use_gravity": true,
+          "is_static": false
+        },
+        {
+          "type": "Renderable",
+          "enabled": true,
+          "mesh_or_sprite": "capsule",
+          "color": "#2196F3",
+          "layer": 0
+        },
+        {
+          "type": "ScriptComponent",
+          "enabled": true,
+          "code": "def on_update(entity, dt):\n    t = entity.get_component(__import__('engine.ecs', fromlist=['Transform3D']).Transform3D)\n    if t: t.ry = (t.ry + 90.0 * dt) % 360.0"
+        }
+      ]
+    }
+  ]
+}

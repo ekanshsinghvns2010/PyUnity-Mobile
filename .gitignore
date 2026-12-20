@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+apk_app/build/
+apk_app/libs/*.jar
+*.apk
+*.keystore
