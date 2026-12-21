@@ -1,7 +1,18 @@
 #!/usr/bin/env bash
 set -e
 
-PLATFORM_JAR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/platforms/android-34/android.jar"
+SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+PLATFORM_JAR="$SDK_ROOT/platforms/android-34/android.jar"
+AAPT2_BIN="$(find "$SDK_ROOT/build-tools" -name aapt2 -type f 2>/dev/null | sort -V | tail -n 1)"
+
+if [ -z "$AAPT2_BIN" ]; then
+  echo "aapt2 not found in $SDK_ROOT/build-tools. Contents:" >&2
+  ls -la "$SDK_ROOT" "$SDK_ROOT/build-tools" 2>&1 >&2 || true
+  exit 1
+fi
+
+BUILD_TOOLS_DIR="$(dirname "$AAPT2_BIN")"
+export PATH="$BUILD_TOOLS_DIR:$PATH"
 
 rm -rf build
 mkdir -p build/gen build/obj build/apk
