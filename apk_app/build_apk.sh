@@ -15,17 +15,18 @@ BUILD_TOOLS_DIR="$(dirname "$AAPT2_BIN")"
 export PATH="$BUILD_TOOLS_DIR:$PATH"
 
 rm -rf build
-mkdir -p build/gen build/obj build/apk
+mkdir -p build/gen build/obj build/apk_staging
 
 aapt2 compile --dir res -o build/res.zip
 aapt2 link \
-  --proto-format \
-  -o build/apk/unaligned.apk \
+  -o build/linked.apk \
   -I "$PLATFORM_JAR" \
   --manifest AndroidManifest.xml \
   --java build/gen \
   -R build/res.zip \
   --auto-add-overlay
+
+unzip -q build/linked.apk -d build/apk_staging
 
 find src build/gen -name "*.java" > build/sources.txt
 javac -d build/obj -cp "$PLATFORM_JAR" @build/sources.txt
@@ -36,9 +37,9 @@ if [ -z "$CLASS_FILES" ]; then
   exit 1
 fi
 
-d8 --lib "$PLATFORM_JAR" --output build/apk $CLASS_FILES
+d8 --lib "$PLATFORM_JAR" --output build/apk_staging $CLASS_FILES
 
-(cd build/apk && zip -q -r ../unsigned.apk .)
+(cd build/apk_staging && zip -q -r ../unsigned.apk .)
 
 zipalign -f -p 4 build/unsigned.apk build/aligned.apk
 
