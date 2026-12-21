@@ -30,9 +30,14 @@ aapt2 link \
 find src build/gen -name "*.java" > build/sources.txt
 javac -d build/obj -cp "$PLATFORM_JAR" @build/sources.txt
 
-d8 --dex --output build/apk build/obj
+CLASS_FILES="$(find build/obj -name "*.class")"
+if [ -z "$CLASS_FILES" ]; then
+  echo "No .class files compiled into build/obj" >&2
+  exit 1
+fi
 
-cp -r build/apk/classes.dex build/apk_classes.zip
+d8 --lib "$PLATFORM_JAR" --output build/apk $CLASS_FILES
+
 (cd build/apk && zip -q -r ../unsigned.apk .)
 
 zipalign -f -p 4 build/unsigned.apk build/aligned.apk
